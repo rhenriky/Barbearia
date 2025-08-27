@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💈 Sistema Barbearia</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="styles.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-cut me-2"></i>
+                💈 Sistema Barbearia
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#" onclick="showSection('dashboard')">
+                            <i class="fas fa-tachometer-alt me-1"></i> Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showSection('usuarios')">
+                            <i class="fas fa-users me-1"></i> Usuários
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showSection('barbeiros')">
+                            <i class="fas fa-user-tie me-1"></i> Barbeiros
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showSection('servicos')">
+                            <i class="fas fa-cut me-1"></i> Serviços
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showSection('reservas')">
+                            <i class="fas fa-calendar-alt me-1"></i> Reservas
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showSection('financeiro')">
+                            <i class="fas fa-dollar-sign me-1"></i> Financeiro
+                        </a>
+                    </li>
+                </ul>
+                
+                <div class="d-flex">
+                    <a href="login.html" class="btn btn-primary btn-sm me-2">
+                        <i class="fas fa-sign-in-alt me-1"></i> Entrar
+                    </a>
+                    <a href="cadastro.html" class="btn btn-outline-light btn-sm">
+                        <i class="fas fa-user-plus me-1"></i> Cadastrar
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Conteúdo Principal -->
+    <div class="container-fluid mt-4">
+        
+        <!-- Dashboard -->
+        <div id="dashboard-section" class="content-section">
+            <div class="row">
+                <div class="col-12 mb-4">
+                    <h2><i class="fas fa-tachometer-alt me-2"></i>Dashboard</h2>
+                </div>
+            </div>
+            
+            <!-- Cards de estatísticas -->
+            <div class="row mb-4">
+                <div class="col-xl-3 col-md-6 mb-4">
+                    <div class="card border-left-primary shadow h-100 py-2">
+                        <div class="card-body">
+                            <div class="row no-gutters align-items-center">
+                                <div class="col mr-2">
+                                    <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                                        Total de Clientes
+                                    </div>
+                                    <div class="h5 mb-0 font-weight-bold text-gray-800" id="total-clientes">
+                                        <i class="fas fa-spinner fa-spin"></i>
+                                    </div>
+                                </div>
+                                <div class="col-auto">
+                                    <i class="fas fa-users fa-2x text-gray-300"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-xl-3 col-md-6 mb-4">
+                    <div class="card border-left-success shadow h-100 py-2">
+                        <div class="card-body">
+                            <div class="row no-gutters align-items-center">
+                                <div class="col mr-2">
+                                    <div class="text-xs font-weight-bold text-success text-uppercase mb-1">
+                                        Reservas Hoje
+                                    </div>
+                                    <div class="h5 mb-0 font-weight-bold text-gray-800" id="reservas-hoje">
+                                        <i class="fas fa-spinner fa-spin"></i>
+                                    </div>
+                                </div>
+                                <div class="col-auto">
+                                    <i class="fas fa-calendar-day fa-2x text-gray-300"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-xl-3 col-md-6 mb-4">
+                    <div class="card border-left-info shadow h-100 py-2">
+                        <div class="card-body">
+                            <div class="row no-gutters align-items-center">
+                                <div class="col mr-2">
+                                    <div class="text-xs font-weight-bold text-info text-uppercase mb-1">
+                                        Receita do Mês
+                                    </div>
+                                    <div class="h5 mb-0 font-weight-bold text-gray-800" id="receita-mes">
+                                        <i class="fas fa-spinner fa-spin"></i>
+                                    </div>
+                                </div>
+                                <div class="col-auto">
+                                    <i class="fas fa-dollar-sign fa-2x text-gray-300"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-xl-3 col-md-6 mb-4">
+                    <div class="card border-left-warning shadow h-100 py-2">
+                        <div class="card-body">
+                            <div class="row no-gutters align-items-center">
+                                <div class="col mr-2">
+                                    <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">
+                                        Serviços Ativos
+                                    </div>
+                                    <div class="h5 mb-0 font-weight-bold text-gray-800" id="servicos-ativos">
+                                        <i class="fas fa-spinner fa-spin"></i>
+                                    </div>
+                                </div>
+                                <div class="col-auto">
+                                    <i class="fas fa-cut fa-2x text-gray-300"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Agenda do Dia -->
+            <div class="row">
+                <div class="col-12">
+                    <div class="card shadow mb-4">
+                        <div class="card-header py-3">
+                            <h6 class="m-0 font-weight-bold text-primary">
+                                <i class="fas fa-calendar-day me-2"></i>Agenda de Hoje
+                            </h6>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-bordered" id="agenda-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Horário</th>
+                                            <th>Cliente</th>
+                                            <th>Barbeiro</th>
+                                            <th>Serviço</th>
+                                            <th>Status</th>
+                                            <th>Ações</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td colspan="6" class="text-center">
+                                                <i class="fas fa-spinner fa-spin me-2"></i>Carregando...
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Seção de Usuários -->
+        <div id="usuarios-section" class="content-section d-none">
+            <div class="row">
+                <div class="col-12 mb-4">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h2><i class="fas fa-users me-2"></i>Gerenciar Usuários</h2>
+                        <button class="btn btn-primary" onclick="showUserModal()">
+                            <i class="fas fa-plus me-2"></i>Novo Usuário
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card shadow">
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover" id="usuarios-table">
+                            <thead class="table-dark">
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Nome</th>
+                                    <th>Telefone</th>
+                                    <th>Email</th>
+                                    <th>Tipo</th>
+                                    <th>Status</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td colspan="7" class="text-center">
+                                        <i class="fas fa-spinner fa-spin me-2"></i>Carregando usuários...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Seção de Barbeiros -->
+        <div id="barbeiros-section" class="content-section d-none">
+            <div class="row">
+                <div class="col-12 mb-4">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h2><i class="fas fa-user-tie me-2"></i>Gerenciar Barbeiros</h2>
+                        <button class="btn btn-primary" onclick="showBarbeiroModal()">
+                            <i class="fas fa-plus me-2"></i>Novo Barbeiro
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card shadow">
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover" id="barbeiros-table">
+                            <thead class="table-dark">
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Nome</th>
+                                    <th>Telefone</th>
+                                    <th>Email</th>
+                                    <th>Especialidades</th>
+                                    <th>Status</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td colspan="7" class="text-center">
+                                        <i class="fas fa-spinner fa-spin me-2"></i>Carregando barbeiros...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Seção de Serviços -->
+        <div id="servicos-section" class="content-section d-none">
+            <div class="row">
+                <div class="col-12 mb-4">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h2><i class="fas fa-cut me-2"></i>Gerenciar Serviços</h2>
+                        <button class="btn btn-primary" onclick="showServiceModal()">
+                            <i class="fas fa-plus me-2"></i>Novo Serviço
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card shadow">
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover" id="servicos-table">
+                            <thead class="table-dark">
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Nome</th>
+                                    <th>Descrição</th>
+                                    <th>Preço</th>
+                                    <th>Duração</th>
+                                    <th>Status</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td colspan="7" class="text-center">
+                                        <i class="fas fa-spinner fa-spin me-2"></i>Carregando serviços...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Seção de Reservas -->
+        <div id="reservas-section" class="content-section d-none">
+            <div class="row">
+                <div class="col-12 mb-4">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h2><i class="fas fa-calendar-alt me-2"></i>Gerenciar Reservas</h2>
+                        <button class="btn btn-primary" onclick="showReservationModal()">
+                            <i class="fas fa-plus me-2"></i>Nova Reserva
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card shadow">
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover" id="reservas-table">
+                            <thead class="table-dark">
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Data/Hora</th>
+                                    <th>Cliente</th>
+                                    <th>Barbeiro</th>
+                                    <th>Serviço</th>
+                                    <th>Status</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td colspan="7" class="text-center">
+                                        <i class="fas fa-spinner fa-spin me-2"></i>Carregando reservas...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Seção Financeiro -->
+        <div id="financeiro-section" class="content-section d-none">
+            <div class="row">
+                <div class="col-12 mb-4">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h2><i class="fas fa-dollar-sign me-2"></i>Controle Financeiro</h2>
+                        <div>
+                            <button class="btn btn-success me-2" onclick="showTransactionModal('RECEITA')">
+                                <i class="fas fa-plus me-2"></i>Receita
+                            </button>
+                            <button class="btn btn-danger" onclick="showTransactionModal('DESPESA')">
+                                <i class="fas fa-minus me-2"></i>Despesa
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Resumo Financeiro -->
+            <div class="row mb-4">
+                <div class="col-md-4">
+                    <div class="card border-success">
+                        <div class="card-body text-center">
+                            <h5 class="card-title text-success">
+                                <i class="fas fa-arrow-up"></i> Receitas
+                            </h5>
+                            <h3 class="text-success" id="total-receitas">R$ 0,00</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card border-danger">
+                        <div class="card-body text-center">
+                            <h5 class="card-title text-danger">
+                                <i class="fas fa-arrow-down"></i> Despesas
+                            </h5>
+                            <h3 class="text-danger" id="total-despesas">R$ 0,00</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card border-primary">
+                        <div class="card-body text-center">
+                            <h5 class="card-title text-primary">
+                                <i class="fas fa-balance-scale"></i> Saldo
+                            </h5>
+                            <h3 id="saldo-total">R$ 0,00</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card shadow">
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover" id="financeiro-table">
+                            <thead class="table-dark">
+                                <tr>
+                                    <th>Data</th>
+                                    <th>Tipo</th>
+                                    <th>Descrição</th>
+                                    <th>Categoria</th>
+                                    <th>Valor</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td colspan="6" class="text-center">
+                                        <i class="fas fa-spinner fa-spin me-2"></i>Carregando transações...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Criar usuário administrador inicial se não existir nenhum usuário
+        function criarAdminInicial() {
+            const usuarios = JSON.parse(localStorage.getItem('usuarios') || '[]');
+            
+            // Se não há usuários cadastrados, criar um admin inicial
+            if (usuarios.length === 0) {
+                const adminInicial = {
+                    id: 1,
+                    nome: 'Administrador Sistema',
+                    telefone: '(11) 99999-0000',
+                    email: 'admin@barbearia.com',
+                    tipo: 'ADMINISTRADOR',
+                    ativo: true,
+                    dataCadastro: new Date().toISOString()
+                };
+                
+                usuarios.push(adminInicial);
+                localStorage.setItem('usuarios', JSON.stringify(usuarios));
+                
+                console.log('👑 Usuário administrador inicial criado!');
+                console.log('📱 Telefone: (11) 99999-0000');
+                console.log('🎭 Tipo: ADMINISTRADOR');
+                console.log('💡 Use estes dados para fazer o primeiro login!');
+                
+                // Mostrar alert para o usuário
+                alert('✅ Admin inicial criado!\n📱 Telefone: (11) 99999-0000\n🎭 Tipo: ADMINISTRADOR');
+            }
+            
+            // Criar barbeiros de demonstração se não existirem
+            const barbeiros = JSON.parse(localStorage.getItem('barbeiros') || '[]');
+            if (barbeiros.length === 0) {
+                const barbeirosDemo = [
+                    {
+                        id: 2,
+                        nome: 'Carlos Santos',
+                        telefone: '(11) 98765-4321',
+                        email: 'carlos@barbearia.com',
+                        senha: '123456',
+                        especialidades: 'Cortes clássicos, Barbas tradicionais',
+                        tipo: 'BARBEIRO',
+                        ativo: true,
+                        dataCadastro: new Date().toISOString()
+                    },
+                    {
+                        id: 3,
+                        nome: 'Roberto Lima',
+                        telefone: '(11) 97654-3210',
+                        email: 'roberto@barbearia.com',
+                        senha: '123456',
+                        especialidades: 'Cortes modernos, Degradês, Desenhos',
+                        tipo: 'BARBEIRO',
+                        ativo: true,
+                        dataCadastro: new Date().toISOString()
+                    },
+                    {
+                        id: 4,
+                        nome: 'João Silva',
+                        telefone: '(11) 96543-2109',
+                        email: 'joao@barbearia.com',
+                        senha: '123456',
+                        especialidades: 'Cortes infantis, Barbas, Sobrancelhas',
+                        tipo: 'BARBEIRO',
+                        ativo: false,
+                        dataCadastro: new Date().toISOString()
+                    }
+                ];
+                
+                // Salvar barbeiros
+                localStorage.setItem('barbeiros', JSON.stringify(barbeirosDemo));
+                
+                // Adicionar também à lista geral de usuários
+                const usuariosAtualizados = JSON.parse(localStorage.getItem('usuarios') || '[]');
+                usuariosAtualizados.push(...barbeirosDemo);
+                localStorage.setItem('usuarios', JSON.stringify(usuariosAtualizados));
+                
+                console.log('💈 Barbeiros de demonstração criados!');
+                console.log('👨‍💼 Carlos Santos, Roberto Lima e João Silva adicionados');
+            }
+        }
+        
+        // Função para mostrar/esconder seções (implementação básica)
+        function showSection(sectionName) {
+            console.log('📍 Navegando para seção:', sectionName);
+            
+            // Ocultar todas as seções
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.add('d-none');
+            });
+            
+            // Remover active de todos os nav-links
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            // Mostrar seção selecionada
+            const targetSection = document.getElementById(`${sectionName}-section`);
+            if (targetSection) {
+                targetSection.classList.remove('d-none');
+                
+                // Adicionar active ao nav-link correspondente
+                if (event && event.target) {
+                    event.target.classList.add('active');
+                }
+                
+                console.log('✅ Seção ativada:', sectionName);
+                
+                // Se app.js estiver carregado, usar suas funções
+                if (typeof loadSectionData === 'function') {
+                    loadSectionData(sectionName);
+                } else {
+                    // Fallback básico
+                    loadBasicSectionData(sectionName);
+                }
+            } else {
+                console.error('❌ Seção não encontrada:', sectionName + '-section');
+            }
+        }
+        
+        // Fallback para carregar dados básicos
+        function loadBasicSectionData(section) {
+            console.log('📂 Carregando dados básicos para:', section);
+            
+            switch (section) {
+                case 'dashboard':
+                    loadBasicDashboard();
+                    break;
+                case 'usuarios':
+                    loadBasicUsuarios();
+                    break;
+                case 'barbeiros':
+                    loadBasicBarbeiros();
+                    break;
+                case 'servicos':
+                    loadBasicServicos();
+                    break;
+                case 'reservas':
+                    loadBasicReservas();
+                    break;
+                case 'financeiro':
+                    loadBasicFinanceiro();
+                    break;
+            }
+        }
+        
+        function loadBasicDashboard() {
+            document.getElementById('total-clientes').textContent = '6';
+            document.getElementById('reservas-hoje').textContent = '3';
+            document.getElementById('receita-mes').textContent = 'R$ 850,00';
+            document.getElementById('servicos-ativos').textContent = '5';
+            
+            document.querySelector('#agenda-table tbody').innerHTML = `
+                <tr>
+                    <td>09:00</td>
+                    <td>João Silva</td>
+                    <td>Carlos Santos</td>
+                    <td>Corte + Barba</td>
+                    <td><span class="badge bg-success">Confirmada</span></td>
+                    <td>
+                        <button class="btn btn-sm btn-primary">Ver</button>
+                    </td>
+                </tr>
+                <tr>
+                    <td>10:00</td>
+                    <td>Maria Oliveira</td>
+                    <td>Roberto Lima</td>
+                    <td>Corte Masculino</td>
+                    <td><span class="badge bg-warning">Agendada</span></td>
+                    <td>
+                        <button class="btn btn-sm btn-primary">Ver</button>
+                    </td>
+                </tr>
+            `;
+        }
+        
+        function loadBasicUsuarios() {
+            const usuarios = JSON.parse(localStorage.getItem('usuarios') || '[]');
+            const tableBody = document.querySelector('#usuarios-table tbody');
+            
+            if (usuarios.length === 0) {
+                tableBody.innerHTML = '<tr><td colspan="7" class="text-center">Nenhum usuário encontrado</td></tr>';
+                return;
+            }
+            
+            let html = '';
+            usuarios.forEach(usuario => {
+                html += `
+                    <tr>
+                        <td>${usuario.id}</td>
+                        <td>${usuario.nome}</td>
+                        <td>${usuario.telefone}</td>
+                        <td>${usuario.email || 'N/A'}</td>
+                        <td><span class="badge bg-primary">${usuario.tipo}</span></td>
+                        <td><span class="badge ${usuario.ativo ? 'bg-success' : 'bg-danger'}">${usuario.ativo ? 'Ativo' : 'Inativo'}</span></td>
+                        <td>
+                            <button class="btn btn-sm btn-warning me-1" onclick="editarUsuario(${usuario.id})">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn btn-sm btn-danger" onclick="excluirUsuario(${usuario.id})">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            });
+            tableBody.innerHTML = html;
+        }
+        
+        function loadBasicBarbeiros() {
+            const barbeiros = JSON.parse(localStorage.getItem('barbeiros') || '[]');
+            const tableBody = document.querySelector('#barbeiros-table tbody');
+            
+            if (barbeiros.length === 0) {
+                tableBody.innerHTML = '<tr><td colspan="7" class="text-center">Nenhum barbeiro encontrado</td></tr>';
+                return;
+            }
+            
+            let html = '';
+            barbeiros.forEach(barbeiro => {
+                const especialidades = barbeiro.especialidades || 'Cortes em geral';
+                const statusBadge = barbeiro.ativo ? 'bg-success' : 'bg-danger';
+                const statusText = barbeiro.ativo ? 'Ativo' : 'Inativo';
+                
+                html += `
+                    <tr>
+                        <td>${barbeiro.id}</td>
+                        <td>
+                            <strong>${barbeiro.nome}</strong>
+                            <br><small class="text-muted">👨‍💼 Barbeiro</small>
+                        </td>
+                        <td>${barbeiro.telefone}</td>
+                        <td>${barbeiro.email || 'N/A'}</td>
+                        <td>
+                            <small class="text-info">✂️ ${especialidades}</small>
+                        </td>
+                        <td>
+                            <span class="badge ${statusBadge}">${statusText}</span>
+                        </td>
+                        <td>
+                            <div class="btn-group" role="group">
+                                <button class="btn btn-sm btn-info" onclick="editarBarbeiro(${barbeiro.id})" title="Editar barbeiro">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="btn btn-sm btn-${barbeiro.ativo ? 'warning' : 'success'}" 
+                                        onclick="alternarStatusBarbeiro(${barbeiro.id})" 
+                                        title="${barbeiro.ativo ? 'Desativar' : 'Ativar'} barbeiro">
+                                    <i class="fas fa-${barbeiro.ativo ? 'pause' : 'play'}"></i>
+                                </button>
+                                <button class="btn btn-sm btn-danger" onclick="excluirBarbeiro(${barbeiro.id})" title="Excluir barbeiro">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            });
+            tableBody.innerHTML = html;
+        }
+        
+        function loadBasicServicos() {
+            document.querySelector('#servicos-table tbody').innerHTML = `
+                <tr>
+                    <td>1</td>
+                    <td>Corte Masculino</td>
+                    <td>Corte tradicional masculino</td>
+                    <td>R$ 25,00</td>
+                    <td>30 min</td>
+                    <td><span class="badge bg-success">Ativo</span></td>
+                    <td>
+                        <button class="btn btn-sm btn-warning me-1">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="btn btn-sm btn-danger">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>Corte + Barba</td>
+                    <td>Combo completo</td>
+                    <td>R$ 35,00</td>
+                    <td>45 min</td>
+                    <td><span class="badge bg-success">Ativo</span></td>
+                    <td>
+                        <button class="btn btn-sm btn-warning me-1">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="btn btn-sm btn-danger">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </td>
+                </tr>
+            `;
+        }
+        
+        function loadBasicReservas() {
+            document.querySelector('#reservas-table tbody').innerHTML = `
+                <tr>
+                    <td>1</td>
+                    <td>26/08/2025 09:00</td>
+                    <td>João Silva</td>
+                    <td>Carlos Santos</td>
+                    <td>Corte + Barba</td>
+                    <td><span class="badge bg-success">Confirmada</span></td>
+                    <td>
+                        <button class="btn btn-sm btn-warning me-1">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="btn btn-sm btn-danger">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>26/08/2025 10:00</td>
+                    <td>Maria Oliveira</td>
+                    <td>Roberto Lima</td>
+                    <td>Corte Masculino</td>
+                    <td><span class="badge bg-warning">Agendada</span></td>
+                    <td>
+                        <button class="btn btn-sm btn-warning me-1">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="btn btn-sm btn-danger">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </td>
+                </tr>
+            `;
+        }
+        
+        function loadBasicFinanceiro() {
+            document.getElementById('total-receitas').textContent = 'R$ 1.250,00';
+            document.getElementById('total-despesas').textContent = 'R$ 875,00';
+            document.getElementById('saldo-total').textContent = 'R$ 375,00';
+            
+            document.querySelector('#financeiro-table tbody').innerHTML = `
+                <tr>
+                    <td>26/08/2025</td>
+                    <td><span class="badge bg-success">Receita</span></td>
+                    <td>Serviço - João Silva</td>
+                    <td>Serviços</td>
+                    <td class="text-success">+ R$ 35,00</td>
+                    <td>
+                        <button class="btn btn-sm btn-warning me-1">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="btn btn-sm btn-danger">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </td>
+                </tr>
+                <tr>
+                    <td>25/08/2025</td>
+                    <td><span class="badge bg-danger">Despesa</span></td>
+                    <td>Material de corte</td>
+                    <td>Material</td>
+                    <td class="text-danger">- R$ 75,00</td>
+                    <td>
+                        <button class="btn btn-sm btn-warning me-1">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="btn btn-sm btn-danger">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </td>
+                </tr>
+            `;
+        }
+        
+        // Funções de modal (placeholders)
+        function showUserModal() {
+            alert('Modal de usuário em desenvolvimento. Use o dashboard-admin-completo.html para funcionalidade completa.');
+        }
+        
+        function showServiceModal() {
+            alert('Modal de serviço em desenvolvimento.');
+        }
+        
+        function showBarbeiroModal(barbeiro = null) {
+            const isEdit = barbeiro !== null;
+            const title = isEdit ? '✏️ Editar Barbeiro' : '👨‍💼 Novo Barbeiro';
+            
+            const modalHtml = `
+                <div class="modal fade" id="barbeiroModal" tabindex="-1" aria-hidden="true">
+                    <div class="modal-dialog">
+                        <div class="modal-content">
+                            <div class="modal-header bg-primary text-white">
+                                <h5 class="modal-title">${title}</h5>
+                                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                            </div>
+                            <div class="modal-body">
+                                <form id="barbeiroForm">
+                                    <div class="mb-3">
+                                        <label for="barbeiroNome" class="form-label">Nome Completo *</label>
+                                        <input type="text" class="form-control" id="barbeiroNome" required
+                                               value="${isEdit ? barbeiro.nome : ''}"
+                                               placeholder="Digite o nome completo do barbeiro">
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label for="barbeiroTelefone" class="form-label">Telefone *</label>
+                                        <input type="tel" class="form-control" id="barbeiroTelefone" required
+                                               value="${isEdit ? barbeiro.telefone : ''}"
+                                               placeholder="(11) 99999-9999">
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label for="barbeiroEmail" class="form-label">Email *</label>
+                                        <input type="email" class="form-control" id="barbeiroEmail" required
+                                               value="${isEdit ? barbeiro.email || '' : ''}"
+                                               placeholder="barbeiro@exemplo.com">
+                                    </div>
+                                    
+                                    ${!isEdit ? `
+                                    <div class="mb-3">
+                                        <label for="barbeiroSenha" class="form-label">Senha *</label>
+                                        <input type="password" class="form-control" id="barbeiroSenha" required
+                                               placeholder="Digite uma senha para o barbeiro">
+                                    </div>
+                                    ` : ''}
+                                    
+                                    <div class="mb-3">
+                                        <label for="barbeiroEspecialidades" class="form-label">Especialidades</label>
+                                        <input type="text" class="form-control" id="barbeiroEspecialidades"
+                                               value="${isEdit ? barbeiro.especialidades || '' : ''}"
+                                               placeholder="Ex: Cortes clássicos, Barbas, Cortes modernos">
+                                        <small class="form-text text-muted">Separe as especialidades com vírgulas</small>
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <div class="form-check">
+                                            <input type="checkbox" class="form-check-input" id="barbeiroAtivo" 
+                                                   ${!isEdit || barbeiro.ativo ? 'checked' : ''}>
+                                            <label class="form-check-label" for="barbeiroAtivo">
+                                                Barbeiro ativo
+                                            </label>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                                <button type="button" class="btn btn-primary" onclick="salvarBarbeiro(${isEdit ? barbeiro.id : 'null'})">
+                                    <i class="fas fa-save me-1"></i>${isEdit ? 'Atualizar' : 'Cadastrar'}
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            // Remove modal anterior se existir
+            const existingModal = document.getElementById('barbeiroModal');
+            if (existingModal) {
+                existingModal.remove();
+            }
+            
+            // Adiciona o novo modal
+            document.body.insertAdjacentHTML('beforeend', modalHtml);
+            
+            // Mostra o modal
+            const modal = new bootstrap.Modal(document.getElementById('barbeiroModal'));
+            modal.show();
+        }
+        
+        function salvarBarbeiro(id) {
+            const nome = document.getElementById('barbeiroNome').value.trim();
+            const telefone = document.getElementById('barbeiroTelefone').value.trim();
+            const email = document.getElementById('barbeiroEmail').value.trim();
+            const senhaInput = document.getElementById('barbeiroSenha');
+            const senha = senhaInput ? senhaInput.value.trim() : null;
+            const especialidades = document.getElementById('barbeiroEspecialidades').value.trim();
+            const ativo = document.getElementById('barbeiroAtivo').checked;
+            
+            // Validações
+            if (!nome || !telefone || !email) {
+                alert('Por favor, preencha todos os campos obrigatórios.');
+                return;
+            }
+            
+            if (!id && !senha) {
+                alert('Por favor, digite uma senha para o novo barbeiro.');
+                return;
+            }
+            
+            // Validar formato do email
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                alert('Por favor, digite um email válido.');
+                return;
+            }
+            
+            try {
+                let barbeiros = JSON.parse(localStorage.getItem('barbeiros') || '[]');
+                
+                // Verificar se telefone já existe (exceto se for edição do mesmo barbeiro)
+                const telefoneExiste = barbeiros.some(b => b.telefone === telefone && b.id !== id);
+                if (telefoneExiste) {
+                    alert('Já existe um barbeiro com este telefone.');
+                    return;
+                }
+                
+                const barbeiroData = {
+                    nome,
+                    telefone,
+                    email,
+                    especialidades: especialidades || 'Cortes em geral',
+                    ativo,
+                    tipo: 'BARBEIRO',
+                    dataCadastro: new Date().toISOString()
+                };
+                
+                if (id) {
+                    // Editar barbeiro existente
+                    const index = barbeiros.findIndex(b => b.id === id);
+                    if (index !== -1) {
+                        barbeiros[index] = { ...barbeiros[index], ...barbeiroData };
+                        alert('✅ Barbeiro atualizado com sucesso!');
+                    }
+                } else {
+                    // Criar novo barbeiro
+                    barbeiroData.id = Date.now();
+                    barbeiroData.senha = senha;
+                    barbeiros.push(barbeiroData);
+                    
+                    // Adicionar também à lista geral de usuários
+                    let usuarios = JSON.parse(localStorage.getItem('usuarios') || '[]');
+                    usuarios.push(barbeiroData);
+                    localStorage.setItem('usuarios', JSON.stringify(usuarios));
+                    
+                    alert('✅ Barbeiro cadastrado com sucesso!');
+                }
+                
+                localStorage.setItem('barbeiros', JSON.stringify(barbeiros));
+                
+                // Fechar modal e atualizar lista
+                const modal = bootstrap.Modal.getInstance(document.getElementById('barbeiroModal'));
+                modal.hide();
+                
+                loadBasicBarbeiros();
+                
+            } catch (error) {
+                console.error('Erro ao salvar barbeiro:', error);
+                alert('❌ Erro ao salvar barbeiro. Tente novamente.');
+            }
+        }
+        
+        function editarBarbeiro(id) {
+            const barbeiros = JSON.parse(localStorage.getItem('barbeiros') || '[]');
+            const barbeiro = barbeiros.find(b => b.id === id);
+            if (barbeiro) {
+                showBarbeiroModal(barbeiro);
+            }
+        }
+        
+        function excluirBarbeiro(id) {
+            if (confirm('❓ Tem certeza que deseja excluir este barbeiro?')) {
+                try {
+                    // Remover da lista de barbeiros
+                    let barbeiros = JSON.parse(localStorage.getItem('barbeiros') || '[]');
+                    barbeiros = barbeiros.filter(b => b.id !== id);
+                    localStorage.setItem('barbeiros', JSON.stringify(barbeiros));
+                    
+                    // Remover também da lista geral de usuários
+                    let usuarios = JSON.parse(localStorage.getItem('usuarios') || '[]');
+                    usuarios = usuarios.filter(u => u.id !== id);
+                    localStorage.setItem('usuarios', JSON.stringify(usuarios));
+                    
+                    loadBasicBarbeiros();
+                    alert('✅ Barbeiro excluído com sucesso!');
+                } catch (error) {
+                    console.error('Erro ao excluir barbeiro:', error);
+                    alert('❌ Erro ao excluir barbeiro.');
+                }
+            }
+        }
+        
+        function alternarStatusBarbeiro(id) {
+            try {
+                let barbeiros = JSON.parse(localStorage.getItem('barbeiros') || '[]');
+                const index = barbeiros.findIndex(b => b.id === id);
+                
+                if (index !== -1) {
+                    barbeiros[index].ativo = !barbeiros[index].ativo;
+                    localStorage.setItem('barbeiros', JSON.stringify(barbeiros));
+                    
+                    // Atualizar também na lista de usuários
+                    let usuarios = JSON.parse(localStorage.getItem('usuarios') || '[]');
+                    const userIndex = usuarios.findIndex(u => u.id === id);
+                    if (userIndex !== -1) {
+                        usuarios[userIndex].ativo = barbeiros[index].ativo;
+                        localStorage.setItem('usuarios', JSON.stringify(usuarios));
+                    }
+                    
+                    loadBasicBarbeiros();
+                    alert(`✅ Status do barbeiro ${barbeiros[index].ativo ? 'ativado' : 'desativado'} com sucesso!`);
+                }
+            } catch (error) {
+                console.error('Erro ao alterar status do barbeiro:', error);
+                alert('❌ Erro ao alterar status do barbeiro.');
+            }
+        }
+        
+        function showReservationModal() {
+            alert('Modal de reserva em desenvolvimento.');
+        }
+        
+        function showTransactionModal(type) {
+            alert(`Modal de ${type} em desenvolvimento.`);
+        }
+        
+        function editarUsuario(id) {
+            alert(`Editando usuário ID: ${id}`);
+        }
+        
+        function excluirUsuario(id) {
+            if (confirm('Tem certeza que deseja excluir este usuário?')) {
+                const usuarios = JSON.parse(localStorage.getItem('usuarios') || '[]');
+                const novosUsuarios = usuarios.filter(u => u.id !== id);
+                localStorage.setItem('usuarios', JSON.stringify(novosUsuarios));
+                loadBasicUsuarios();
+                alert('Usuário excluído com sucesso!');
+            }
+        }
+        
+        // Executar quando a página carregar
+        window.addEventListener('load', function() {
+            criarAdminInicial();
+            showSection('dashboard');
+        });
+        
+        // Executar imediatamente também
+        criarAdminInicial();
+        
+        console.log('🚀 Sistema básico carregado! Use dashboard-admin-completo.html para funcionalidade completa.');
+    </script>
+    <script src="app.js"></script>
+</body>
+</html>

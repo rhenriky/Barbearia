@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teste Redirecionamento</title>
+</head>
+<body>
+    <h1>🔄 Teste de Redirecionamento</h1>
+    <p>Se você está vendo esta página, o redirecionamento funcionou!</p>
+    
+    <div>
+        <h3>Testar redirecionamento direto:</h3>
+        <button onclick="window.location.href = 'dashboard-admin.html'">
+            Ir para Dashboard Admin
+        </button>
+        <button onclick="window.location.href = 'dashboard-barbeiro.html'">
+            Ir para Dashboard Barbeiro
+        </button>
+        <button onclick="window.location.href = 'dashboard-cliente.html'">
+            Ir para Dashboard Cliente
+        </button>
+    </div>
+    
+    <div>
+        <h3>Voltar ao login:</h3>
+        <button onclick="window.location.href = 'login-teste.html'">
+            Voltar ao Login Teste
+        </button>
+    </div>
+    
+    <script>
+        console.log('✅ Página de teste carregada!');
+        console.log('📍 URL atual:', window.location.href);
+    </script>
+</body>
+</html>

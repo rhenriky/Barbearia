@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Sistema Barbearia</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.7.2/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        .login-container {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .login-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+        .login-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px 15px 0 0;
+        }
+        .form-control:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+        }
+        .btn-login {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 25px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid login-container d-flex align-items-center justify-content-center">
+        <div class="col-md-4 col-lg-3">
+            <div class="card login-card">
+                <div class="card-header login-header text-center py-4">
+                    <h3><i class="bi bi-scissors"></i> Barbearia System</h3>
+                    <p class="mb-0">Faça login para continuar</p>
+                </div>
+                <div class="card-body p-5">
+                    <form id="loginForm">
+                        <div class="mb-4">
+                            <label for="telefone" class="form-label">
+                                <i class="bi bi-phone"></i> Telefone
+                            </label>
+                            <input type="tel" class="form-control" id="telefone" required placeholder="(11) 99999-9999">
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label for="tipoUsuario" class="form-label">
+                                <i class="bi bi-person-badge"></i> Tipo de Usuário
+                            </label>
+                            <select class="form-select" id="tipoUsuario" required>
+                                <option value="">Selecione...</option>
+                                <option value="CLIENTE">Cliente</option>
+                                <option value="BARBEIRO">Barbeiro</option>
+                                <option value="ADMINISTRADOR">Administrador</option>
+                            </select>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-login btn-primary w-100 py-2 mb-3">
+                            <i class="bi bi-box-arrow-in-right"></i> Entrar
+                        </button>
+                    </form>
+                    
+                    <div class="text-center">
+                        <p class="text-muted">Não tem conta?</p>
+                        <a href="cadastro.html" class="btn btn-outline-primary">
+                            <i class="bi bi-person-plus"></i> Criar Conta
+                        </a>
+                        
+                        <hr>
+                        
+                        <div class="mt-3">
+                            <p class="text-muted mb-2">🧪 <strong>Teste Rápido:</strong></p>
+                            <div class="d-grid gap-2">
+                                <button type="button" class="btn btn-sm btn-outline-success" 
+                                        onclick="loginRapido('(11) 99999-0000', 'ADMINISTRADOR')">
+                                    👑 Admin: (11) 99999-0000
+                                </button>
+                                <button type="button" class="btn btn-sm btn-outline-secondary" 
+                                        onclick="loginRapido('(11) 88888-8888', 'BARBEIRO')">
+                                    ✂️ Barbeiro: (11) 88888-8888
+                                </button>
+                                <button type="button" class="btn btn-sm btn-outline-info" 
+                                        onclick="loginRapido('(11) 77777-7777', 'CLIENTE')">
+                                    👤 Cliente: (11) 77777-7777
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container position-fixed top-0 end-0 p-3">
+        <div id="toast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="toast-header">
+                <i class="bi bi-info-circle-fill me-2"></i>
+                <strong class="me-auto">Sistema Barbearia</strong>
+                <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Fechar"></button>
+            </div>
+            <div class="toast-body" id="toastMessage"></div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const API_BASE = 'http://localhost:8080/api';
+        
+        // Garantir que usuários existem (como no teste)
+        function garantirUsuarios() {
+            console.log('🔍 Verificando usuários no localStorage...');
+            
+            // FORÇAR limpeza e recriação para garantir
+            localStorage.removeItem('usuarios');
+            
+            const usuarios = JSON.parse(localStorage.getItem('usuarios') || '[]');
+            console.log('📊 Usuários atuais no storage:', usuarios);
+            
+            // SEMPRE criar usuários (para garantir que existem)
+            const usuariosBase = [
+                {
+                    id: 1,
+                    nome: 'Admin Master',
+                    telefone: '(11) 99999-0000',
+                    email: 'admin@barbearia.com',
+                    tipo: 'ADMINISTRADOR',
+                    ativo: true,
+                    dataCadastro: new Date().toISOString()
+                },
+                {
+                    id: 2,
+                    nome: 'Carlos Barbeiro',
+                    telefone: '(11) 88888-8888',
+                    email: 'carlos@barbearia.com',
+                    tipo: 'BARBEIRO',
+                    ativo: true,
+                    dataCadastro: new Date().toISOString()
+                },
+                {
+                    id: 3,
+                    nome: 'João Cliente',
+                    telefone: '(11) 77777-7777',
+                    email: 'joao@email.com',
+                    tipo: 'CLIENTE',
+                    ativo: true,
+                    dataCadastro: new Date().toISOString()
+                }
+            ];
+            
+            localStorage.setItem('usuarios', JSON.stringify(usuariosBase));
+            console.log('✅ Usuários FORÇADOS no localStorage:', usuariosBase);
+            
+            // Verificar se realmente salvou
+            const verificacao = JSON.parse(localStorage.getItem('usuarios') || '[]');
+            console.log('� Verificação final:', verificacao.length, 'usuários salvos');
+            
+            // Mostrar os telefones disponíveis
+            verificacao.forEach(u => {
+                console.log(`📱 ${u.tipo}: ${u.telefone} (${u.nome})`);
+            });
+        }
+        
+        // Login rápido com botões (como no teste)
+        function loginRapido(telefone, tipo) {
+            console.log(`🚀 Login rápido: ${telefone} - ${tipo}`);
+            document.getElementById('telefone').value = telefone;
+            document.getElementById('tipoUsuario').value = tipo;
+            
+            // Submeter automaticamente
+            setTimeout(() => {
+                document.getElementById('loginForm').dispatchEvent(new Event('submit'));
+            }, 500);
+        }
+        
+        document.getElementById('loginForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            console.log('� Formulário submetido!');
+            
+            const telefone = document.getElementById('telefone').value;
+            const tipoUsuario = document.getElementById('tipoUsuario').value;
+            
+            console.log('� Telefone:', telefone);
+            console.log('👤 Tipo:', tipoUsuario);
+            
+            // Validar campos
+            if (!telefone || !tipoUsuario) {
+                showToast('Por favor, preencha todos os campos.', 'error');
+                return;
+            }
+            
+            // SISTEMA HÍBRIDO: Tentar localStorage primeiro, depois backend
+            let usuario = null;
+            let origem = '';
+            
+            // 1. Buscar no localStorage
+            const usuariosLocal = JSON.parse(localStorage.getItem('usuarios') || '[]');
+            console.log('👥 Usuários no localStorage:', usuariosLocal.length);
+            
+            const usuarioLocal = usuariosLocal.find(u => 
+                u.telefone === telefone && u.tipo === tipoUsuario && u.ativo !== false
+            );
+            
+            if (usuarioLocal) {
+                usuario = usuarioLocal;
+                origem = 'localStorage';
+                console.log('✅ Usuário encontrado no localStorage');
+            }
+            
+            // 2. Se não encontrou localmente, tentar backend
+            if (!usuario) {
+                try {
+                    console.log('🔍 Buscando no backend...');
+                    
+                    const response = await fetch(`${API_BASE}/usuarios/telefone/${encodeURIComponent(telefone)}`);
+                    
+                    if (response.ok) {
+                        const data = await response.json();
+                        const usuarioAPI = data.usuario;
+                        
+                        if (usuarioAPI && usuarioAPI.tipo === tipoUsuario && usuarioAPI.ativo) {
+                            usuario = usuarioAPI;
+                            origem = 'backend';
+                            console.log('✅ Usuário encontrado no backend');
+                            
+                            // Sincronizar com localStorage para futuras consultas
+                            usuariosLocal.push({
+                                id: usuarioAPI.id,
+                                nome: usuarioAPI.nome,
+                                telefone: usuarioAPI.telefone,
+                                email: usuarioAPI.email,
+                                tipo: usuarioAPI.tipo,
+                                ativo: usuarioAPI.ativo,
+                                dataCadastro: usuarioAPI.dataCadastro || new Date().toISOString(),
+                                origem: 'backend'
+                            });
+                            localStorage.setItem('usuarios', JSON.stringify(usuariosLocal));
+                            console.log('🔄 Usuário sincronizado no localStorage');
+                        } else if (usuarioAPI && !usuarioAPI.ativo) {
+                            showToast('Usuário desativado. Entre em contato com o administrador.', 'warning');
+                            return;
+                        } else if (usuarioAPI && usuarioAPI.tipo !== tipoUsuario) {
+                            showToast('Tipo de usuário incorreto.', 'error');
+                            return;
+                        }
+                    } else {
+                        console.log('⚠️ Backend não retornou usuário');
+                    }
+                } catch (error) {
+                    console.log('⚠️ Backend não disponível:', error.message);
+                }
+            }
+            
+            // 3. Verificar se encontrou usuário
+            if (usuario) {
+                console.log('✅ Login bem-sucedido!');
+                console.log('📍 Origem:', origem);
+                
+                // Salvar na sessão
+                sessionStorage.setItem('usuarioLogado', JSON.stringify({
+                    ...usuario,
+                    origemLogin: origem
+                }));
+                
+                showToast(`✅ Login realizado (${origem})!`, 'success');
+                
+                // Redirecionar (como no teste)
+                let destino;
+                switch (usuario.tipo) {
+                    case 'ADMINISTRADOR':
+                        destino = 'dashboard-admin.html';
+                        break;
+                    case 'BARBEIRO':
+                        destino = 'dashboard-barbeiro.html';
+                        break;
+                    case 'CLIENTE':
+                        destino = 'dashboard-cliente.html';
+                        break;
+                    default:
+                        destino = 'index.html';
+                }
+                
+                console.log('🚀 Redirecionando para:', destino);
+                
+                // Redirecionamento com delay menor (como no teste)
+                setTimeout(() => {
+                    window.location.href = destino;
+                }, 1000);
+                
+                return;
+            }
+            
+            // Se não encontrou em lugar nenhum
+            console.log('❌ Usuário não encontrado');
+            showToast('Usuário não encontrado no sistema local nem no banco de dados.', 'error');
+        });
+        
+        function showToast(message, type = 'info') {
+            const toastEl = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+            
+            // Definir cor baseada no tipo
+            toastEl.className = 'toast';
+            if (type === 'success') {
+                toastEl.classList.add('border-success');
+            } else if (type === 'error') {
+                toastEl.classList.add('border-danger');
+            } else if (type === 'warning') {
+                toastEl.classList.add('border-warning');
+            }
+            
+            toastMessage.textContent = message;
+            
+            const toast = new bootstrap.Toast(toastEl);
+            toast.show();
+        }
+        
+        // Máscara para telefone
+        document.getElementById('telefone').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length >= 11) {
+                value = value.replace(/(\d{2})(\d{5})(\d{4})/, '($1) $2-$3');
+            } else if (value.length >= 7) {
+                value = value.replace(/(\d{2})(\d{4})(\d{0,4})/, '($1) $2-$3');
+            } else if (value.length >= 3) {
+                value = value.replace(/(\d{2})(\d{0,5})/, '($1) $2');
+            }
+            e.target.value = value;
+        });
+        
+        // Teste de funcionamento - executar após carregamento
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🚀 Script carregado com sucesso!');
+            
+            // Verificar se os elementos existem
+            const form = document.getElementById('loginForm');
+            const btnSubmit = document.querySelector('button[type="submit"]');
+            
+            console.log('📋 Formulário encontrado:', form ? '✅' : '❌');
+            console.log('🔘 Botão encontrado:', btnSubmit ? '✅' : '❌');
+            
+            // Adicionar listener extra no botão também
+            if (btnSubmit) {
+                btnSubmit.addEventListener('click', function(e) {
+                    console.log('🔥 Botão clicado diretamente!');
+                });
+            }
+        });
+        
+        // Executar garantia de usuários (como no teste)
+        garantirUsuarios();
+        
+        // Executar imediatamente também
+        console.log('🎯 Script iniciado!');
+    </script>
+</body>
+</html>

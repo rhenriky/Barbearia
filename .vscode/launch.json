@@ -1,0 +1,18 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Debug API Barbearia",
+            "request": "launch",
+            "mainClass": "com.barbearia.api.BarbeariaApiApplication",
+            "projectName": "barbearia-api",
+            "cwd": "${workspaceFolder}/backend",
+            "env": {
+                "SPRING_PROFILES_ACTIVE": "default"
+            },
+            "args": "",
+            "vmArgs": ""
+        }
+    ]
+}

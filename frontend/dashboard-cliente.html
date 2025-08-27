@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Cliente - Sistema Barbearia</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.7.2/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        .dashboard-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .service-card {
+            transition: transform 0.2s;
+            border: none;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            cursor: pointer;
+        }
+        .service-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+        }
+        .agendamento-card {
+            border-left: 4px solid #667eea;
+        }
+    </style>
+</head>
+<body class="bg-light">
+    <nav class="navbar navbar-expand-lg dashboard-header">
+        <div class="container-fluid">
+            <span class="navbar-brand mb-0 h1">
+                <i class="bi bi-person"></i> Dashboard Cliente
+            </span>
+            
+            <div class="d-flex align-items-center text-white">
+                <span class="me-3" id="cliente-info">
+                    <i class="bi bi-person-circle"></i> <span id="cliente-nome">Carregando...</span>
+                </span>
+                <button class="btn btn-outline-light btn-sm" onclick="logout()">
+                    <i class="bi bi-box-arrow-right"></i> Sair
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid py-4">
+        <div class="row">
+            <!-- Coluna de Serviços -->
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h5><i class="bi bi-scissors"></i> Nossos Serviços</h5>
+                    </div>
+                    <div class="card-body" id="lista-servicos">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <div class="card service-card h-100" onclick="selecionarServico('Corte Simples', 25.00)">
+                                    <div class="card-body text-center">
+                                        <i class="bi bi-scissors text-primary" style="font-size: 2rem;"></i>
+                                        <h6 class="mt-2">Corte Simples</h6>
+                                        <p class="text-muted small mb-2">Corte tradicional</p>
+                                        <span class="badge bg-primary">R$ 25,00</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <div class="card service-card h-100" onclick="selecionarServico('Corte + Barba', 35.00)">
+                                    <div class="card-body text-center">
+                                        <i class="bi bi-brush text-success" style="font-size: 2rem;"></i>
+                                        <h6 class="mt-2">Corte + Barba</h6>
+                                        <p class="text-muted small mb-2">Combo completo</p>
+                                        <span class="badge bg-success">R$ 35,00</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <div class="card service-card h-100" onclick="selecionarServico('Barba', 15.00)">
+                                    <div class="card-body text-center">
+                                        <i class="bi bi-person text-info" style="font-size: 2rem;"></i>
+                                        <h6 class="mt-2">Barba</h6>
+                                        <p class="text-muted small mb-2">Apenas barba</p>
+                                        <span class="badge bg-info">R$ 15,00</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <div class="card service-card h-100" onclick="selecionarServico('Corte Premium', 45.00)">
+                                    <div class="card-body text-center">
+                                        <i class="bi bi-star-fill text-warning" style="font-size: 2rem;"></i>
+                                        <h6 class="mt-2">Corte Premium</h6>
+                                        <p class="text-muted small mb-2">Corte + Barba + Sobrancelha</p>
+                                        <span class="badge bg-warning">R$ 45,00</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Coluna de Agendamentos -->
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5><i class="bi bi-calendar-event"></i> Meus Agendamentos</h5>
+                        <button class="btn btn-primary btn-sm" onclick="atualizarAgendamentos()">
+                            <i class="bi bi-arrow-clockwise"></i> Atualizar
+                        </button>
+                    </div>
+                    <div class="card-body" id="lista-agendamentos">
+                        <div class="text-center text-muted">
+                            <p>Você ainda não possui agendamentos.</p>
+                            <p><small>Selecione um serviço acima para agendar.</small></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Agendamento -->
+    <div class="modal fade" id="modalAgendamento" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title">
+                        <i class="bi bi-calendar-plus"></i> Agendar Serviço
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fechar"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <h6>Serviço Selecionado:</h6>
+                        <div class="p-2 bg-light rounded">
+                            <strong id="servico-selecionado"></strong>
+                            <span class="float-end text-success" id="valor-selecionado"></span>
+                        </div>
+                    </div>
+                    
+                    <form id="form-agendamento">
+                        <div class="mb-3">
+                            <label for="data-agendamento" class="form-label">Data</label>
+                            <input type="date" class="form-control" id="data-agendamento" required>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="horario-agendamento" class="form-label">Horário</label>
+                            <select class="form-select" id="horario-agendamento" required>
+                                <option value="">Selecione um horário...</option>
+                            </select>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="barbeiro-agendamento" class="form-label">Barbeiro</label>
+                            <select class="form-select" id="barbeiro-agendamento" required>
+                                <option value="">Selecione um barbeiro...</option>
+                            </select>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="observacoes-agendamento" class="form-label">Observações (opcional)</label>
+                            <textarea class="form-control" id="observacoes-agendamento" rows="3" 
+                                      placeholder="Observações especiais para o agendamento..."></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        Cancelar
+                    </button>
+                    <button type="button" class="btn btn-primary" onclick="confirmarAgendamento()">
+                        <i class="bi bi-check-circle"></i> Confirmar Agendamento
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container position-fixed top-0 end-0 p-3">
+        <div id="toast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="toast-header">
+                <i class="bi bi-info-circle-fill me-2"></i>
+                <strong class="me-auto">Sistema Barbearia</strong>
+                <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Fechar"></button>
+            </div>
+            <div class="toast-body" id="toastMessage"></div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const API_BASE = 'http://localhost:8080/api';
+        let usuarioLogado = null;
+        let servicoSelecionado = null;
+
+        window.onload = function() {
+            const userData = sessionStorage.getItem('usuarioLogado');
+            if (!userData) {
+                window.location.href = 'login.html';
+                return;
+            }
+            
+            usuarioLogado = JSON.parse(userData);
+            
+            if (usuarioLogado.tipo !== 'CLIENTE') {
+                alert('Acesso negado. Esta área é apenas para clientes.');
+                window.location.href = 'login.html';
+                return;
+            }
+            
+            document.getElementById('cliente-nome').textContent = usuarioLogado.nome;
+            carregarDados();
+        };
+
+        async function carregarDados() {
+            await Promise.all([
+                carregarBarbeiros(),
+                atualizarAgendamentos()
+            ]);
+            
+            // Configurar data mínima para hoje
+            const hoje = new Date().toISOString().split('T')[0];
+            document.getElementById('data-agendamento').min = hoje;
+        }
+
+        async function carregarBarbeiros() {
+            // Dados locais de demonstração
+            const barbeiros = [
+                { id: 2, nome: 'Carlos Santos', ativo: true },
+                { id: 5, nome: 'Roberto Lima', ativo: true }
+            ];
+            
+            const select = document.getElementById('barbeiro-agendamento');
+            select.innerHTML = '<option value="">Selecione um barbeiro...</option>';
+            
+            barbeiros.forEach(barbeiro => {
+                if (barbeiro.ativo) {
+                    select.innerHTML += `<option value="${barbeiro.id}">${barbeiro.nome}</option>`;
+                }
+            });
+        }
+
+        function selecionarServico(nome, valor) {
+            servicoSelecionado = { nome, valor };
+            
+            document.getElementById('servico-selecionado').textContent = nome;
+            document.getElementById('valor-selecionado').textContent = `R$ ${valor.toFixed(2)}`;
+            
+            // Gerar horários disponíveis
+            gerarHorarios();
+            
+            const modal = new bootstrap.Modal(document.getElementById('modalAgendamento'));
+            modal.show();
+        }
+
+        function gerarHorarios() {
+            const select = document.getElementById('horario-agendamento');
+            select.innerHTML = '<option value="">Selecione um horário...</option>';
+            
+            // Horários de funcionamento: 8h às 18h, intervalos de 30min
+            const horarios = [
+                '08:00', '08:30', '09:00', '09:30', '10:00', '10:30',
+                '11:00', '11:30', '12:00', '12:30', '13:00', '13:30',
+                '14:00', '14:30', '15:00', '15:30', '16:00', '16:30',
+                '17:00', '17:30'
+            ];
+            
+            horarios.forEach(horario => {
+                select.innerHTML += `<option value="${horario}">${horario}</option>`;
+            });
+        }
+
+        async function confirmarAgendamento() {
+            const data = document.getElementById('data-agendamento').value;
+            const horario = document.getElementById('horario-agendamento').value;
+            const barbeiroId = document.getElementById('barbeiro-agendamento').value;
+            const observacoes = document.getElementById('observacoes-agendamento').value;
+
+            if (!data || !horario || !barbeiroId) {
+                showToast('Por favor, preencha todos os campos obrigatórios.', 'warning');
+                return;
+            }
+
+            const agendamento = {
+                cliente: usuarioLogado.nome,
+                clienteTelefone: usuarioLogado.telefone,
+                servico: servicoSelecionado.nome,
+                valor: servicoSelecionado.valor,
+                data: data,
+                horario: horario,
+                barbeiroId: barbeiroId,
+                observacoes: observacoes,
+                status: 'AGENDADA'
+            };
+
+            try {
+                // Simular salvamento (futura integração com backend)
+                console.log('Agendamento criado:', agendamento);
+                
+                // Salvar localmente para demonstração
+                let agendamentos = JSON.parse(localStorage.getItem('agendamentos') || '[]');
+                agendamento.id = Date.now();
+                agendamentos.push(agendamento);
+                localStorage.setItem('agendamentos', JSON.stringify(agendamentos));
+
+                showToast('Agendamento realizado com sucesso!', 'success');
+
+                // Fechar modal e atualizar lista
+                const modal = bootstrap.Modal.getInstance(document.getElementById('modalAgendamento'));
+                modal.hide();
+                
+                atualizarAgendamentos();
+                
+                // Limpar form
+                document.getElementById('form-agendamento').reset();
+
+            } catch (error) {
+                console.error('Erro ao criar agendamento:', error);
+                showToast('Erro ao realizar agendamento.', 'error');
+            }
+        }
+
+        function atualizarAgendamentos() {
+            const container = document.getElementById('lista-agendamentos');
+            const agendamentos = JSON.parse(localStorage.getItem('agendamentos') || '[]')
+                .filter(a => a.clienteTelefone === usuarioLogado.telefone);
+
+            if (agendamentos.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center text-muted">
+                        <p>Você ainda não possui agendamentos.</p>
+                        <p><small>Selecione um serviço acima para agendar.</small></p>
+                    </div>
+                `;
+                return;
+            }
+
+            let html = '';
+            agendamentos.forEach(agendamento => {
+                let statusBadge = 'bg-primary';
+                let statusText = 'Agendado';
+                
+                if (agendamento.status === 'CONFIRMADA') {
+                    statusBadge = 'bg-info';
+                    statusText = 'Confirmado';
+                } else if (agendamento.status === 'EM_ANDAMENTO') {
+                    statusBadge = 'bg-warning';
+                    statusText = 'Em Andamento';
+                } else if (agendamento.status === 'CONCLUIDA') {
+                    statusBadge = 'bg-success';
+                    statusText = 'Concluído';
+                }
+
+                html += `
+                    <div class="card agendamento-card mb-3">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div>
+                                    <h6 class="mb-1">${agendamento.servico}</h6>
+                                    <p class="text-muted mb-1">
+                                        <i class="bi bi-calendar"></i> ${new Date(agendamento.data + 'T00:00:00').toLocaleDateString('pt-BR')} às ${agendamento.horario}
+                                    </p>
+                                    <p class="text-success mb-0">
+                                        <i class="bi bi-currency-dollar"></i> R$ ${agendamento.valor.toFixed(2)}
+                                    </p>
+                                </div>
+                                <span class="badge ${statusBadge}">${statusText}</span>
+                            </div>
+                            ${agendamento.observacoes ? `<small class="text-muted"><strong>Obs:</strong> ${agendamento.observacoes}</small>` : ''}
+                        </div>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = html;
+        }
+
+        function logout() {
+            sessionStorage.removeItem('usuarioLogado');
+            window.location.href = 'login.html';
+        }
+
+        function showToast(message, type = 'info') {
+            const toastEl = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+            
+            toastEl.className = 'toast';
+            if (type === 'success') {
+                toastEl.classList.add('border-success');
+            } else if (type === 'error') {
+                toastEl.classList.add('border-danger');
+            } else if (type === 'warning') {
+                toastEl.classList.add('border-warning');
+            }
+            
+            toastMessage.textContent = message;
+            
+            const toast = new bootstrap.Toast(toastEl);
+            toast.show();
+        }
+    </script>
+</body>
+</html>

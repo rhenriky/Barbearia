@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Status do Sistema - Barbearia</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.7.2/font/bootstrap-icons.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <div class="container mt-4">
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header bg-success text-white">
+                        <h4><i class="bi bi-check-circle"></i> Status do Sistema Híbrido</h4>
+                        <p class="mb-0">Sistema que funciona com localStorage E banco de dados</p>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <!-- Status LocalStorage -->
+                            <div class="col-md-6">
+                                <div class="card border-success">
+                                    <div class="card-header bg-success text-white">
+                                        <h5><i class="bi bi-hdd"></i> Sistema Local (localStorage)</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <div id="statusLocal">
+                                            <div class="text-center">
+                                                <div class="spinner-border text-primary" role="status">
+                                                    <span class="visually-hidden">Carregando...</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Status Backend -->
+                            <div class="col-md-6">
+                                <div class="card border-warning">
+                                    <div class="card-header bg-warning text-dark">
+                                        <h5><i class="bi bi-server"></i> Sistema Backend (API)</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <div id="statusBackend">
+                                            <div class="text-center">
+                                                <div class="spinner-border text-primary" role="status">
+                                                    <span class="visually-hidden">Testando...</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <hr>
+                        
+                        <div class="row mt-4">
+                            <div class="col-md-12">
+                                <h5>🔧 Funcionalidades do Sistema Híbrido:</h5>
+                                <div class="list-group">
+                                    <div class="list-group-item">
+                                        <h6 class="mb-1">✅ Cadastro Inteligente</h6>
+                                        <p class="mb-1">Salva sempre no localStorage e tenta salvar no backend</p>
+                                        <small>Se backend não estiver disponível, funciona só com localStorage</small>
+                                    </div>
+                                    <div class="list-group-item">
+                                        <h6 class="mb-1">✅ Login Híbrido</h6>
+                                        <p class="mb-1">Busca primeiro no localStorage, depois no backend</p>
+                                        <small>Se encontrar no backend, sincroniza com localStorage</small>
+                                    </div>
+                                    <div class="list-group-item">
+                                        <h6 class="mb-1">✅ Sincronização Automática</h6>
+                                        <p class="mb-1">Dados do backend são copiados para localStorage automaticamente</p>
+                                        <small>Garante funcionamento mesmo se backend ficar offline depois</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <hr>
+                        
+                        <div class="row">
+                            <div class="col-md-4">
+                                <a href="cadastro.html" class="btn btn-success w-100">
+                                    <i class="bi bi-person-plus"></i> Testar Cadastro
+                                </a>
+                            </div>
+                            <div class="col-md-4">
+                                <a href="login.html" class="btn btn-primary w-100">
+                                    <i class="bi bi-box-arrow-in-right"></i> Testar Login
+                                </a>
+                            </div>
+                            <div class="col-md-4">
+                                <a href="lista-usuarios.html" class="btn btn-info w-100">
+                                    <i class="bi bi-people"></i> Ver Usuários
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:8080/api';
+        
+        // Verificar sistema local
+        function verificarLocal() {
+            try {
+                const usuarios = JSON.parse(localStorage.getItem('usuarios') || '[]');
+                
+                const html = `
+                    <div class="alert alert-success">
+                        <h6><i class="bi bi-check-circle"></i> Sistema Local FUNCIONANDO</h6>
+                        <p><strong>Usuários:</strong> ${usuarios.length}</p>
+                        <p><strong>Status:</strong> ✅ Operacional</p>
+                        <p><strong>Capacidade:</strong> Cadastro e Login funcionais</p>
+                    </div>
+                    
+                    ${usuarios.length > 0 ? `
+                        <h6>👥 Usuários Locais:</h6>
+                        <ul class="list-group list-group-flush">
+                            ${usuarios.slice(0, 3).map(u => `
+                                <li class="list-group-item d-flex justify-content-between">
+                                    <span>${u.nome} (${u.tipo})</span>
+                                    <span>${u.telefone}</span>
+                                </li>
+                            `).join('')}
+                            ${usuarios.length > 3 ? '<li class="list-group-item">... e mais ' + (usuarios.length - 3) + ' usuários</li>' : ''}
+                        </ul>
+                    ` : '<p class="text-muted">Nenhum usuário cadastrado ainda</p>'}
+                `;
+                
+                document.getElementById('statusLocal').innerHTML = html;
+            } catch (error) {
+                document.getElementById('statusLocal').innerHTML = `
+                    <div class="alert alert-danger">
+                        <h6><i class="bi bi-x-circle"></i> Erro no Sistema Local</h6>
+                        <p>${error.message}</p>
+                    </div>
+                `;
+            }
+        }
+        
+        // Verificar backend
+        async function verificarBackend() {
+            try {
+                console.log('🔍 Testando conexão com backend...');
+                
+                const response = await fetch(`${API_BASE}/usuarios/count`, {
+                    method: 'GET',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    
+                    document.getElementById('statusBackend').innerHTML = `
+                        <div class="alert alert-success">
+                            <h6><i class="bi bi-check-circle"></i> Backend ONLINE</h6>
+                            <p><strong>URL:</strong> ${API_BASE}</p>
+                            <p><strong>Usuários no BD:</strong> ${data.count || 0}</p>
+                            <p><strong>Status:</strong> ✅ Conectado</p>
+                            <p><strong>Banco:</strong> H2 Database</p>
+                        </div>
+                        
+                        <small class="text-success">
+                            <i class="bi bi-info-circle"></i> 
+                            Sistema híbrido: localStorage + Backend funcionando!
+                        </small>
+                    `;
+                } else {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+                
+            } catch (error) {
+                console.log('⚠️ Backend não disponível:', error);
+                
+                document.getElementById('statusBackend').innerHTML = `
+                    <div class="alert alert-warning">
+                        <h6><i class="bi bi-exclamation-triangle"></i> Backend OFFLINE</h6>
+                        <p><strong>URL:</strong> ${API_BASE}</p>
+                        <p><strong>Erro:</strong> ${error.message}</p>
+                        <p><strong>Status:</strong> ⚠️ Não disponível</p>
+                        <p><strong>Impacto:</strong> Sistema funciona só com localStorage</p>
+                    </div>
+                    
+                    <small class="text-warning">
+                        <i class="bi bi-info-circle"></i> 
+                        Sistema funcionando parcialmente: apenas localStorage
+                    </small>
+                `;
+            }
+        }
+        
+        // Executar verificações
+        window.onload = function() {
+            verificarLocal();
+            verificarBackend();
+            
+            // Atualizar a cada 10 segundos
+            setInterval(() => {
+                verificarLocal();
+                verificarBackend();
+            }, 10000);
+        };
+        
+        console.log('📊 Sistema de status iniciado');
+    </script>
+</body>
+</html>
